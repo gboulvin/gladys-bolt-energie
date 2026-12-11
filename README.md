@@ -1,8 +1,8 @@
 # Bolt Energie
 
-Contrat dynamique BE/NL
+Dynamic electricity contract (Belgium / Netherlands): live all-in prices, cheap-price triggers and a dashboard widget.
 
-_Intégration Bolt Energie pour Gladys Assistant._
+Bolt Energie has no public API: prices come from the public day-ahead market ([Energy-Charts](https://energy-charts.info/)) plus the contract terms set by the user.
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
