@@ -60,7 +60,9 @@ test('scene event data only carries keys the triggers declare', async () => {
   const gladys = createFakeGladys();
   const { readPrices } = await import('../src/devices/priceSensor.js');
   const cfg = normalizeConfig({ vat_percent: 0, cheap_threshold: 0.05 });
-  const now = Date.now();
+  // A fixed noon: without tomorrow, the fake payload stops at 22:00 UTC, so a
+  // run between 22:00 and midnight UTC would find no current price.
+  const now = Date.UTC(2026, 11, 11, 12, 7);
   setFetchImplementation(fakeFetch(fakePayload(now, () => 100, { tomorrow: false })));
   await readPrices(gladys, cfg, { now });
   setFetchImplementation(fakeFetch(fakePayload(now, () => 10)));

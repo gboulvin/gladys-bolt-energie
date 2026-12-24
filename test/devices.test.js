@@ -79,6 +79,8 @@ test('the tomorrow trigger fires when tomorrow’s prices show up', async () => 
 });
 
 test('the test_prices action reports the price in four languages', async () => {
+  // The action reads the real clock: serve prices around it, not around NOW.
+  setFetchImplementation(fakeFetch(fakePayload(Date.now(), () => 100)));
   const gladys = createFakeGladys();
   const message = await priceSensor.actions.test_prices(gladys, { config });
   for (const lang of ['en', 'fr', 'de', 'es']) {
