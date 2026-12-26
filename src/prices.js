@@ -50,8 +50,11 @@ const round = (value) => Math.round(value * 1e5) / 1e5;
 const withPrice = (slot, config) =>
   slot ? { ...slot, price: round(allInPrice(slot.market, config)) } : null;
 
-const dayKey = (seconds) =>
-  new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE }).format(new Date(seconds * 1000));
+// Built once: an Intl formatter holds native memory the GC does not see, so
+// creating one at every call grows the container's memory.
+const DAY_FORMATTER = new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE });
+
+const dayKey = (seconds) => DAY_FORMATTER.format(new Date(seconds * 1000));
 
 /** The slot covering `nowMs`, and the one after it. */
 export function currentAndNext(slots, config, nowMs = Date.now()) {
